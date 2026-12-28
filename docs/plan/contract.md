@@ -48,3 +48,5 @@ function's name, input, output and errors.
 3. After sending, a landlord can't raise an amount or add items. They can hold, lower
    or withdraw. This is a product rule, not a legal one: a quick search found no clear
    UK rule either way, so the UI must not present it as law.
+4. The sign-in page offers public demo accounts, one landlord and one tenant, so a
+   reviewer can try both sides without signing up. They hold made-up data only.

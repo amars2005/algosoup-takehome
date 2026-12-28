@@ -64,13 +64,14 @@ export function ItemActions({ caseId, item, role, other, joined }: Props) {
   return (
     <div className="mt-3 grid gap-3">
       {waiting && <p className="text-soft">{waiting}</p>}
+      {/* Equal weight, because accepting is final and the app doesn't take sides. */}
       {!current && buttons.length > 0 && (
         <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
-          {buttons.map(([name, label], i) => (
+          {buttons.map(([name, label]) => (
             <button
               key={name}
               type="button"
-              className={`button ${i === 0 && name === "accept" ? "button-main" : ""}`}
+              className="button"
               onClick={(e) => {
                 lastButton.current = e.currentTarget;
                 setOpen({ action: name, version: item.version });
@@ -82,7 +83,7 @@ export function ItemActions({ caseId, item, role, other, joined }: Props) {
         </div>
       )}
       {current && (
-        <form ref={panel} action={action} noValidate className="grid gap-4 border-l-4 border-ink pl-4">
+        <form ref={panel} action={action} noValidate className="grid gap-4 panel">
           <input type="hidden" name="case_id" value={caseId} />
           <input type="hidden" name="deduction_id" value={item.id} />
           <input type="hidden" name="version" value={item.version} />

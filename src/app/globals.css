@@ -57,7 +57,8 @@
     text-decoration: none;
   }
   .button:hover {
-    background: var(--color-desk);
+    /* Has to show on both the white sheet and the grey page. */
+    background: color-mix(in srgb, var(--color-ink) 12%, var(--color-sheet));
   }
   .button-main {
     background: var(--color-ink);
@@ -92,6 +93,12 @@
     padding: 1.25rem;
     border-radius: 2px;
     background: var(--color-sheet);
+  }
+  /* A form or question opened inside a sheet. */
+  .panel {
+    padding: 1rem;
+    border-radius: 2px;
+    background: var(--color-desk);
   }
   @media (min-width: 640px) {
     .sheet {

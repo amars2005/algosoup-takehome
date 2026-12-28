@@ -72,7 +72,7 @@ export function SubmitButton({ children, main = true }: { children: ReactNode; m
   const { pending } = useFormStatus();
   return (
     <button className={`button ${main ? "button-main" : ""}`} disabled={pending}>
-      {pending ? "Sending" : children}
+      {pending ? "Please wait" : children}
     </button>
   );
 }

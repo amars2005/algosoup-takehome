@@ -11,3 +11,6 @@ next-env.d.ts
 .DS_Store
 # The brief belongs to Algosoup, so it isn't published with the repo
 *.pdf
+
+# Local agent skills, installed per machine
+.claude/

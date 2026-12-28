@@ -44,9 +44,9 @@ export function FigurePair({ item, viewer, draft }: Props) {
         <dd className={figure}>{claim}</dd>
       </div>
       {item.tenant_amount_pence === null ? (
-        <div className={`${cell} border-2 border-dashed border-ink`}>
+        <div className={`${cell} outline-2 -outline-offset-2 outline-ink outline-dashed`}>
           <dt className="text-sm">{viewer === "tenant" ? "You" : "Tenant"}</dt>
-          <dd className="font-semibold">{viewer === "tenant" ? "Your answer" : "No answer yet"}</dd>
+          <dd className="leading-7 font-semibold">{viewer === "tenant" ? "Your answer" : "No answer yet"}</dd>
         </div>
       ) : (
         <div className={`${cell} bg-tenant`}>

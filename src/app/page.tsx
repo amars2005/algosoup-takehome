@@ -9,7 +9,7 @@ export default function Home() {
       <SiteHeader />
       <main className="mx-auto grid w-full max-w-[1120px] gap-12 px-4 pt-10 lg:grid-cols-[1fr_26rem] lg:gap-16 lg:pt-20">
         <div>
-          <h1 className="max-w-[18ch] text-4xl sm:text-5xl">Get deposit deductions agreed quickly, one item at a time</h1>
+          <h1 className="max-w-[24ch] text-[32px] sm:text-5xl">Get deposit deductions agreed quickly, one item at a time</h1>
           <div className="mt-6 grid max-w-[60ch] gap-3 text-lg">
             <p>
               Landlords list each deduction with a reason. Tenants see every one, and can accept it, dispute it or

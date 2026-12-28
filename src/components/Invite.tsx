@@ -11,7 +11,7 @@ export function SendCase({ caseId, claiming, deposit }: { caseId: string; claimi
     return <button className="button button-main" onClick={() => setConfirming(true)}>Send to tenant</button>;
   }
   return (
-    <form action={action} className="grid gap-4 border-l-4 border-ink pl-4">
+    <form action={action} className="grid gap-4 panel">
       <input type="hidden" name="case_id" value={caseId} />
       <div>
         <h2 className="text-[22px]">Send this case?</h2>
@@ -49,7 +49,7 @@ export function InviteLink({ caseId, token }: { caseId: string; token: string | 
                 await navigator.clipboard.writeText(`${location.origin}/invite/${token}`);
                 setCopied("Link copied.");
               } catch {
-                setCopied("Your browser blocked copying. Right-click the link below to copy it.");
+                setCopied("Your browser blocked copying. Press and hold the link below, or right-click it, to copy it.");
               }
             }}
           >

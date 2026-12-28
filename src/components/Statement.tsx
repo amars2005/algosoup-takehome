@@ -13,8 +13,8 @@ function Item({ c, item, role }: { c: Case; item: Deduction; role: Role }) {
     <li id={`item-${item.id}`} className="scroll-mt-4 pb-10">
       <div className="grid gap-3 sm:grid-cols-[1fr_17rem] sm:gap-6">
         <div>
+          <h3 className="text-lg break-words">{item.title}</h3>
           <p className="text-sm text-soft">{CATEGORIES[item.category]}</p>
-          <h3 className="text-lg">{item.title}</h3>
           <p className="mt-1 max-w-[65ch] break-words whitespace-pre-line">{item.reason}</p>
           {item.status !== "withdrawn" && item.amount_pence < item.original_amount_pence && (
             <p className="mt-1 text-sm text-soft">
@@ -27,7 +27,9 @@ function Item({ c, item, role }: { c: Case; item: Deduction; role: Role }) {
       {last && (
         <div className={`mt-3 rounded-xs px-3 py-2 ${fromLandlord ? "bg-landlord" : "bg-tenant"}`}>
           <p className="text-sm">
-            {fromLandlord ? c.landlord.full_name : c.tenant?.full_name}, {fromLandlord ? "landlord" : "tenant"}
+            {fromLandlord === (role === "landlord")
+              ? "You"
+              : `${otherParty(c, role)}, ${fromLandlord ? "landlord" : "tenant"}`}
           </p>
           <p className="max-w-[65ch] break-words whitespace-pre-line">{last.note}</p>
         </div>
@@ -40,6 +42,8 @@ function Item({ c, item, role }: { c: Case; item: Deduction; role: Role }) {
     </li>
   );
 }
+
+const less = (pence: number) => `${pence > 0 ? "−" : ""}${formatPence(pence)}`;
 
 function Sum({ label, value, strong }: { label: string; value: string; strong?: boolean }) {
   return (
@@ -63,11 +67,11 @@ export function Statement({ c, role }: { c: Case; role: Role }) {
       <dl className="ml-auto max-w-md">
         <Sum label="Deposit" value={formatPence(c.deposit_pence)} />
         {c.status === "draft" ? (
-          <Sum label="Your deductions" value={`−${formatPence(open)}`} />
+          <Sum label="Your deductions" value={less(open)} />
         ) : (
-          <Sum label="Agreed deductions" value={`−${formatPence(agreed)}`} />
+          <Sum label="Agreed deductions" value={less(agreed)} />
         )}
-        {c.status === "open" && <Sum label="Still being discussed" value={`−${formatPence(open)}`} />}
+        {c.status === "open" && <Sum label="Still being discussed" value={less(open)} />}
         <Sum strong label={c.status === "open" ? `${to}, at least` : to} value={formatPence(back)} />
       </dl>
       <p className="mt-8 text-sm text-soft">

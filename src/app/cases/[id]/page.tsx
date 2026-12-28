@@ -28,7 +28,7 @@ export default async function CasePage({ params }: PageProps<"/cases/[id]">) {
   const user = await requireUser(`/cases/${id}`);
   const c = await getCase(id);
   const role = roleOf(c, user.id);
-  const mine = c.status === "open" ? waitingOn(c, role)[0] : undefined;
+  const mine = c.status === "open" ? waitingOn(c, role) : [];
   const demoCase = c.tenant_id && isDemoEmail(c.tenant_email, "tenant") && isDemoEmail(user.email, role);
 
   return (
@@ -39,7 +39,7 @@ export default async function CasePage({ params }: PageProps<"/cases/[id]">) {
         <p className="break-words">{c.property_address}</p>
         <h1 className="mt-1 max-w-[32ch] text-2xl sm:text-[32px]">{headline(c, role)}</h1>
         <p className="mt-2 mb-8 text-lg">
-          {turnLine(c, role)} {mine && <a href={`#item-${mine.id}`}>Go to it</a>}
+          {turnLine(c, role)} {mine.length > 0 && <a href={`#item-${mine[0].id}`}>{mine.length === 1 ? "Go to it" : "Go to the first"}</a>}
         </p>
 
         {role === "landlord" && c.status === "open" && !c.tenant_id && (

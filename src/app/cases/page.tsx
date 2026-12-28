@@ -31,9 +31,9 @@ export default async function Cases() {
             {cases.map((c) => {
               const role = roleOf(c, user.id);
               return (
-                <li key={c.id} className="grid gap-1 sm:grid-cols-[1fr_auto] sm:gap-x-6">
-                  <Link href={`/cases/${c.id}`} className="text-lg font-semibold">{c.property_address}</Link>
-                  <span className="tabular-nums">{formatPence(c.deposit_pence)} deposit</span>
+                <li key={c.id} className="grid sm:grid-cols-[1fr_auto] sm:gap-x-6">
+                  <Link href={`/cases/${c.id}`} className="py-2 text-lg font-semibold break-words">{c.property_address}</Link>
+                  <span className="tabular-nums sm:py-2">{formatPence(c.deposit_pence)} deposit</span>
                   <span>{turnLine(c, role)}</span>
                   <span className="text-soft">You&apos;re the {role}</span>
                 </li>

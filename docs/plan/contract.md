@@ -50,3 +50,11 @@ function's name, input, output and errors.
    UK rule either way, so the UI must not present it as law.
 4. The sign-in page offers public demo accounts, one landlord and one tenant, so a
    reviewer can try both sides without signing up. They hold made-up data only.
+5. Build approved with the must-fix items in `critique.md`. The hour runs 12:00 to 13:00.
+   For names, inputs, outputs and errors, `backend.md` section 3 is final and overrides
+   `frontend.md` section 6.
+6. Landlords pay and tenants are free: £15 per case, shown as planned pricing. No
+   payments are built.
+7. If time permits, once the core flow is live: deposit collection. The app can't hold a
+   deposit, because only an approved scheme can protect it, so this means tracking when
+   it was received and the 30-day deadline to protect it.

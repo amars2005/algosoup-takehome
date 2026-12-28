@@ -58,3 +58,6 @@ function's name, input, output and errors.
 7. If time permits, once the core flow is live: deposit collection. The app can't hold a
    deposit, because only an approved scheme can protect it, so this means tracking when
    it was received and the 30-day deadline to protect it.
+8. The pitch to landlords is getting deductions agreed quickly, with a clear shared record
+   if it goes to the scheme. The tool stays neutral between the two sides. Tenant and
+   student unions paying for their members is a next step, in the README only.

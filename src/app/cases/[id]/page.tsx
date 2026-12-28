@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import type { Metadata } from "next";
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { CaseAside, SettledNextSteps } from "@/components/CaseAside";
 import { CaseForm } from "@/components/CaseForm";
 import { DemoSwitch } from "@/components/DemoButtons";
@@ -23,12 +23,21 @@ async function savedInviteToken(c: Case) {
   return createHash("sha256").update(token).digest("hex") === c.invite_token_hash ? token : null;
 }
 
+/** The full address the tenant opens, on whichever host this page was served from. */
+async function inviteUrl(token: string) {
+  const h = await headers();
+  const proto = h.get("x-forwarded-proto")?.split(",")[0].trim() || "http";
+  return `${proto}://${h.get("host")}/invite/${token}`;
+}
+
 export default async function CasePage({ params }: PageProps<"/cases/[id]">) {
   const { id } = await params;
   const user = await requireUser(`/cases/${id}`);
   const c = await getCase(id);
   const role = roleOf(c, user.id);
   const mine = c.status === "open" ? waitingOn(c, role) : [];
+  const inviting = role === "landlord" && c.status === "open" && !c.tenant_id;
+  const token = inviting ? await savedInviteToken(c) : null;
   const demoCase = c.tenant_id && isDemoEmail(c.tenant_email, "tenant") && isDemoEmail(user.email, role);
 
   return (
@@ -42,9 +51,7 @@ export default async function CasePage({ params }: PageProps<"/cases/[id]">) {
           {turnLine(c, role)} {mine.length > 0 && <a href={`#item-${mine[0].id}`}>{mine.length === 1 ? "Go to it" : "Go to the first"}</a>}
         </p>
 
-        {role === "landlord" && c.status === "open" && !c.tenant_id && (
-          <InviteLink caseId={c.id} token={await savedInviteToken(c)} />
-        )}
+        {inviting && <InviteLink caseId={c.id} token={token} url={token ? await inviteUrl(token) : ""} />}
         {c.status === "settled" && <SettledNextSteps c={c} />}
 
         {c.status === "draft" ? (

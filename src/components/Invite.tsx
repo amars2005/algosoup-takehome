@@ -29,7 +29,7 @@ export function SendCase({ caseId, claiming, deposit }: { caseId: string; claimi
   );
 }
 
-export function InviteLink({ caseId, token }: { caseId: string; token: string | null }) {
+export function InviteLink({ caseId, token, url }: { caseId: string; token: string | null; url: string }) {
   const [state, action] = useActionState(sendCase, null);
   const [copied, setCopied] = useState("");
   return (
@@ -46,7 +46,7 @@ export function InviteLink({ caseId, token }: { caseId: string; token: string | 
             className="button button-main"
             onClick={async () => {
               try {
-                await navigator.clipboard.writeText(`${location.origin}/invite/${token}`);
+                await navigator.clipboard.writeText(url);
                 setCopied("Link copied.");
               } catch {
                 setCopied("Your browser blocked copying. Press and hold the link below, or right-click it, to copy it.");
@@ -56,7 +56,7 @@ export function InviteLink({ caseId, token }: { caseId: string; token: string | 
             Copy link
           </button>
           <p role="status" className="mt-2 min-h-6 font-semibold">{copied}</p>
-          <a href={`/invite/${token}`} className="break-all text-sm">/invite/{token}</a>
+          <a href={`/invite/${token}`} className="break-all text-sm">{url}</a>
         </div>
       ) : (
         <p>The link was only shown in the browser you sent the case from.</p>

@@ -6,7 +6,7 @@ The landlord lists each deduction with a reason and an amount. The tenant accept
 or offers less. The landlord accepts the offer, replies with an amount or withdraws the item. When
 every item is settled, both see the same final split and how they got there.
 
-**Live app:** `TODO: add the live URL`
+**Live app:** https://deposit-disputes.vercel.app
 
 ## Who pays
 
@@ -106,7 +106,19 @@ and all ten checks passed. They cover:
 
 They don't cover expired invite links, sign-up or the web pages.
 
-`TODO: add the npm run build result, the live run with two accounts, and anything not tested`
+The live site was then tested in Chrome with separate landlord and tenant accounts, and every check
+passed. It covered:
+
+- a whole case, from sign-up and draft to invite, answers, replies and the same final split for both
+- a third person being kept out, and a replaced invite link no longer working
+- editing a draft, withdrawing every item, and signing out
+- both demo buttons, and switching sides on the same case
+- the landing, sign-in and tenant case pages fitting a phone screen
+
+`npm run build` and `npm test` pass.
+
+Not tested: expired invite links on the live site, Safari and Firefox, screen readers, and how it
+copes with many users at once.
 
 ## Next steps
 

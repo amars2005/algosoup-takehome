@@ -1,0 +1,14 @@
+# Only the settings this app changes. `supabase config push` leaves everything else alone.
+project_id = "deposit-disputes"
+
+[auth]
+minimum_password_length = 8
+
+[auth.email]
+# The built-in mailer only reaches members of the Supabase org, so nobody else could confirm.
+enable_confirmations = false
+require_current_password = true
+
+# Called before sign-in with the publishable key. The function checks that key itself.
+[functions.get-invite]
+verify_jwt = false

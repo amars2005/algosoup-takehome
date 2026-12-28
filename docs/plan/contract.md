@@ -38,3 +38,13 @@ come after the core flow works, in that order.
 Reads go straight from Next.js to Postgres through row level security. State changes
 go through Edge Functions, so the rules live in one place. Agent 1 specifies each
 function's name, input, output and errors.
+
+## Decided by Adam (28 December 2026)
+
+1. Supabase email confirmation is off, so sign-up works without email. Email
+   addresses are therefore unverified.
+2. The invite link alone is enough to join a case. It works for one person only, and
+   their email doesn't have to match the one the landlord entered.
+3. After sending, a landlord can't raise an amount or add items. They can hold, lower
+   or withdraw. This is a product rule, not a legal one: a quick search found no clear
+   UK rule either way, so the UI must not present it as law.

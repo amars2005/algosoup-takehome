@@ -39,13 +39,18 @@ Commit small, working steps. Never commit secrets or `.env*` files.
 - npm as the package manager
 
 Run the Supabase CLI as `npx supabase`; there is no global install. This machine
-has no Docker, so `supabase start` and local databases don't work. Apply migrations
-to the hosted project with `npx supabase db push`, and deploy functions with
-`npx supabase functions deploy --use-api`.
+has no Docker, so `supabase start` and local databases don't work. Work against the
+hosted project and always name it with `--remote`, because `db push` targets a local
+database by default:
+
+```sh
+npx supabase db push --remote=<ref>
+npx supabase functions deploy --use-api --jobs 6 --remote=<ref>
+```
 
 This app gets its own Supabase project. **Never link to, query or change
-`hav-track`, `hav-track-1` or any other existing project in the org.** Check the
-linked ref before every `db push`.
+`hav-track`, `hav-track-1` or any other existing project in the org.** Check the ref
+before every command that uses `--remote`.
 
 ## Domain rules
 

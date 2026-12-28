@@ -1,4 +1,5 @@
 import { handler, sha256 } from '../_shared/handler.ts'
+import { notify } from '../_shared/notify.ts'
 
 // Sends a draft, or makes a new link until the tenant joins. The old link stops working.
 export default handler(async (b, call, ctx) => {
@@ -10,5 +11,6 @@ export default handler(async (b, call, ctx) => {
     p_case_id: b.case_id ?? null,
     p_token_hash: await sha256(invite_token),
   })
+  notify(ctx, { kind: 'invite', case_id: b.case_id, token: invite_token })
   return { invite_token, expires_at }
 })

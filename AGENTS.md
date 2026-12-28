@@ -1,4 +1,4 @@
-# Deposit disputes
+# Deposit Disputes
 
 A web app where a landlord and tenant settle the return of a tenancy deposit.
 The landlord records the deposit and itemises deductions. The tenant sees every

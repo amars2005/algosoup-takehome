@@ -1,4 +1,4 @@
-# Deposit disputes
+# Deposit Disputes
 
 A web app where a landlord and tenant agree how much of a tenancy deposit comes back.
 
@@ -92,6 +92,9 @@ node --env-file=.env.local supabase/checks.mjs   # runs ten checks, then deletes
 
 Both scripts stop if the URL isn't the project named in `EXPECTED_PROJECT_REF`.
 
+To switch on email alerts, verify a sending domain in Resend, then set three secrets on the
+Supabase project: `RESEND_API_KEY`, `APP_URL` and `EMAIL_FROM`. Without all three, nothing is sent.
+
 ## What was tested
 
 [`supabase/checks.mjs`](supabase/checks.mjs) ran against the hosted project on 28 December 2026,
@@ -117,7 +120,7 @@ passed. It covered:
 
 `npm run build` and `npm test` pass.
 
-Not tested: expired invite links on the live site, Safari and Firefox, screen readers, and how it
+Not tested: sending a real email, expired invite links on the live site, Safari and Firefox, screen readers, and how it
 copes with many users at once.
 
 ## Next steps
@@ -134,7 +137,7 @@ copes with many users at once.
 | Left out | Why |
 | --- | --- |
 | Payments | The workflow has to be worth paying for first |
-| Email alerts | They need a verified sending domain. The landlord copies the invite link instead |
+| Sending email alerts | The Resend code is built but switched off, because it needs a verified sending domain. The landlord copies the invite link instead |
 | Email confirmation and password reset | They need a real mail provider, so email addresses aren't verified |
 | Removing the wrong tenant | If the wrong person uses the link, the landlord has to start a new case |
 | Joint tenants | They change who has to agree to each item |

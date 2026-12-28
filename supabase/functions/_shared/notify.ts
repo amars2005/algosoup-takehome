@@ -6,7 +6,7 @@ type Alert =
   | { kind: 'joined' | 'message'; case_id: string }
   | { kind: 'answered' | 'settled'; deduction_id: string }
 
-const FOOTER = 'Deposit disputes is not a deposit protection scheme and never holds money.'
+const FOOTER = 'Deposit Disputes is not a deposit protection scheme and never holds money.'
 const HOUR = 3_600_000
 
 // Runs after the response is sent, so email can never slow down or fail a request.

@@ -112,3 +112,13 @@
     scroll-behavior: smooth;
   }
 }
+
+/* Landing page only: product screenshots share the page's grey, so they need an edge. */
+@layer components {
+  .landing-shot {
+    width: 100%;
+    height: auto;
+    border: 2px solid var(--color-ink);
+    border-radius: 6px;
+  }
+}
